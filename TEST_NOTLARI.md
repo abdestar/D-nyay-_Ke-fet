@@ -1,48 +1,50 @@
 # Test notları
 
-## Temel veritabanı kontrolü
+Testler 2026-12-10 tarihinde çalıştırıldı. T1–T4 ve istemci tarafı T9, Node.js
+ile sahte DOM/event nesneleri kullanılarak; T5, T7, T8 ve API tarafı T9 ise
+geçici SQLite veritabanına bağlı gerçek yerel HTTP sunucusunda çalıştırıldı.
+Ekran görüntüsü alınmadı; bu nedenle her testte ekran görüntüsü dosyası
+`Yok (alınmadı)` olarak belirtilmiştir.
 
-1. Proje kökünde `python seed.py` komutunu çalıştırın.
-2. `data/dunya_kesfet.db` dosyasının oluşturulduğunu doğrulayın.
-3. `icerik` tablosunda Kapadokya, İstanbul, Pamukkale, Paris ve Roma
-   kayıtlarının bulunduğunu doğrulayın.
-4. `python seed.py` komutunu tekrar çalıştırın; aynı başlıklar için kopya
-   kayıtların oluşmadığını doğrulayın.
+## Öğretmenin istediği 9 test
 
-## Flask iskelet kontrolü
+| Test | Test girdisi | Beklenen sonuç | Gerçekleşen sonuç | Durum | Ekran görüntüsü |
+|---|---|---|---|---|---|
+| **T1** | Arama alanına `muk` yazıldı. | Başlığında `muk` geçen destinasyon gösterilir; test verisinde Pamukkale eşleşir. | Node.js event testi bir kart gösterdi ve başlığı Pamukkale olarak doğruladı. | **Geçti** | Yok (alınmadı) |
+| **T2** | `  kAPADOKYA  ` yazıldı. | Baştaki/sondaki boşluklar temizlenir; harf büyüklüğü dikkate alınmadan Kapadokya bulunur. | Bir eşleşme bulundu ve kart başlığı Kapadokya olarak doğrulandı. | **Geçti** | Yok (alınmadı) |
+| **T3** | `Atlantis` yazıldı. | Kayıt eşleşmez; boş sonuç mesajı görünür ve sayaç sıfır sonuç gösterir. | Liste boş kaldı ve boş sonuç mesajının görünür olduğu doğrulandı. | **Geçti** | Yok (alınmadı) |
+| **T4** | Önce yalnızca üç boşluk yazıldı, sonra Temizle düğmesine basıldı. | Boşluk sorgusu tüm kartları gösterir; Temizle alanı sıfırlar, tüm kartları geri getirir ve yeni API isteği yapmaz. | Beş kart gösterildi; Temizle alanı boşalttı, arama alanına odağı verdi. API yalnızca ilk yüklemede bir kez çağrıldı. | **Geçti** | Yok (alınmadı) |
+| **T5** | `/`, `/icerikler`, `/ekle`, `/hakkinda` adreslerine GET isteği ve her sayfanın navigasyon bağlantılarının kontrolü. | Dört sayfa HTTP 200 verir ve menü dört doğru rota bağlantısını içerir. | Gerçek yerel HTTP sunucusunda dört sayfa HTTP 200 verdi; her menüde dört rota bağlantısı doğrulandı. | **Geçti** | Yok (alınmadı) |
+| **T6** | 390px genişlikte sayfayı açıp Tab ile bağlantı ve form alanları arasında gezinme. | Yatay taşma olmamalı; klavye odağı görünür ve mantıklı sırada olmalı. | Gerçek tarayıcı bulunmadığından 390px viewport ve Tab testi çalıştırılamadı. CSS'te 560px/760px kırılımları ve `:focus-visible` kuralı statik olarak mevcut; bu, istenen görsel/klavye testinin yerine geçmez. | **Kaldı — test edilemedi** | Yok (alınmadı) |
+| **T7** | `T7 Kalıcılık Kontrolü` başlığıyla POST; ardından `/icerikler` sayfasına yeniden GET ve `/api/icerikler` çağrısı. | POST HTTP 201 verir; sayfa yenilendikten sonraki içerik yüklemesinde yeni kayıt veritabanından bulunur. | POST HTTP 201 verdi, sayfa GET HTTP 200 döndürdü ve sonraki API GET yeni başlığı içerdi. Bu HTTP/API testi tarayıcıda kartın çizilmesini ayrıca doğrulamaz. | **Geçti — HTTP/API düzeyi** | Yok (alınmadı) |
+| **T8** | `T8 Sunucu Yeniden Başlatma` başlıklı kayıt eklendi; yerel HTTP sunucusu kapatılıp aynı SQLite dosyasıyla yeniden başlatıldı. | Yeni kayıt sunucu yeniden başladıktan sonra da listelenir. | Sunucu gerçekten durdurulup yeniden açıldı; GET API kaydı döndürdü ve SQLite sorgusunda tek kayıt bulundu. | **Geçti** | Yok (alınmadı) |
+| **T9** | Form event testinde `baslik` değeri üç boşluk; API testinde `baslik` değeri iki boşluk gönderildi. | İstemci POST isteği göndermemeli; API doğrudan çağrılırsa HTTP 400 ve anlaşılır hata dönmeli. | Node.js testinde POST çağrısı yapılmadı ve uyarı gösterildi. Gerçek HTTP API isteği HTTP 400 ve `hata` alanı döndürdü. | **Geçti** | Yok (alınmadı) |
 
-`python app.py` komutunu çalıştırıp Ana Sayfa, İçerikler, Ekle ve Hakkında
-adreslerinin (`/`, `/icerikler`, `/ekle`, `/hakkinda`) açıldığını kontrol edin.
+### T6 için tamamlanmamış doğrulama
 
-## Sayfa etkileşimleri
+Bu çalışma ortamında Chromium, Chrome veya Firefox bulunmadı. 390px genişlikte
+gerçek render ve klavyeyle Tab sırası doğrulanmadı. T6'nın geçebilmesi için
+tarayıcıda dört sayfanın her birini 390px viewport'ta açıp yatay kaydırma
+olmadığını ve odak görünümünü manuel kontrol etmek gerekir. Bu kontrol
+yapılmadan test geçti olarak işaretlenmemelidir.
 
-1. Ana Sayfa'daki toplam sayının veritabanı kayıt sayısıyla eşleştiğini kontrol
-   edin.
-2. İçerikler sayfasındaki kartların API'den yüklendiğini, başlık aramasının
-   sonuçları filtrelediğini ve Temizle düğmesinin aramayı sıfırladığını kontrol
-   edin.
-3. Ekle sayfasından yeni bir destinasyon kaydedin; başarı mesajını ve yeni
-   kaydın İçerikler sayfasında görünmesini doğrulayın.
-4. Boş başlık veya tekrar eden başlık göndererek formun API hata mesajını
-   gösterdiğini kontrol edin.
+## API istek örnekleri
 
-## REST API istek örnekleri
-
-Sunucu çalışırken tüm içerikleri JSON olarak listeleyin:
+İçerikleri listele:
 
 ```bash
 curl http://127.0.0.1:5000/api/icerikler
 ```
 
-Yeni bir destinasyon ekleyin (başarılı yanıt HTTP 201 döndürür):
+Destinasyon ekle:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/api/icerikler \
   -H "Content-Type: application/json" \
-  -d '{"baslik":"Örnek Destinasyon","aciklama":"Kısa tanıtım.","bilgi":"Türkiye · Örnek şehir"}'
+  -d '{"baslik":"Örnek Destinasyon","aciklama":"Kısa tanıtım.","bilgi":"Türkiye"}'
 ```
 
-Boş başlığın HTTP 400 döndürdüğünü kontrol edin:
+Boş başlık denemesi:
 
 ```bash
 curl -i -X POST http://127.0.0.1:5000/api/icerikler \

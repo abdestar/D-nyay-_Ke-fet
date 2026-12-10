@@ -1,61 +1,133 @@
 # Dünya'yı Keşfet
 
-BPR201 – İnternet Tabanlı Programlama dersi için hazırlanan, turistik
-destinasyonları Flask ve SQLite ile sunan web projesi.
+BPR201 – İnternet Tabanlı Programlama dersi için geliştirilen turistik
+destinasyon keşif platformu. Uygulama, Türkiye'deki ve dünyadaki destinasyonları
+SQLite veritabanında saklar; ziyaretçiler içerikleri arayabilir ve yeni
+destinasyon ekleyebilir.
 
-## Gereksinimler
+## Projenin amacı ve hedef kitlesi
 
-- Python 3
-- Flask
+Amaç, turistik yerleri tek bir web sitesinde tanıtmak ve ziyaretçilerin
+destinasyonları başlığa göre bulup yeni yerler paylaşabilmesini sağlamaktır.
+Hedef kitle; seyahat etmeyi, yeni şehirleri ve farklı kültürleri keşfetmeyi
+seven kişilerdir.
 
-Flask'ı kurmak için:
+## Kullanılan teknolojiler
+
+- HTML ve Jinja2 şablonları
+- CSS
+- JavaScript (tarayıcı tarafında arama ve form gönderimi)
+- Python ve Flask
+- SQLite
+
+Yapay zekâ bu geliştirme sürecinde yardımcı araç olarak kullanılmıştır. Uygulama
+çalışırken bağlandığı bir yapay zekâ API'si veya otomatik içerik üretme özelliği
+yoktur.
+
+## Dosya yapısı
+
+```text
+.
+├── AI_NOTLARI.md
+├── README.md
+├── TEST_NOTLARI.md
+├── app.py
+├── data/
+│   ├── .gitkeep
+│   └── dunya_kesfet.db
+├── schema.sql
+├── seed.py
+├── screenshots/
+│   └── .gitkeep
+├── static/
+│   ├── images/
+│   │   └── travel-illustration.svg
+│   ├── script.js
+│   └── style.css
+└── templates/
+    ├── base.html
+    ├── ekle.html
+    ├── hakkinda.html
+    ├── icerikler.html
+    └── index.html
+```
+
+`app.py` Flask sayfa rotalarını ve REST API'yi çalıştırır. `schema.sql`
+`icerik` tablosunu tanımlar; `seed.py` başlangıç destinasyonlarını tekrar
+çalıştırıldığında kopya oluşturmayacak şekilde ekler. SQLite dosyası
+`data/dunya_kesfet.db` konumundadır. `templates/` Jinja2 sayfalarını,
+`static/` CSS, JavaScript ve görsel dosyalarını içerir.
+
+## Kurulum
+
+Python 3 kurulu olmalıdır. Proje kök dizininde sanal ortam oluşturup Flask'ı
+kurun:
 
 ```bash
+python -m venv .venv
+```
+
+Linux/macOS:
+
+```bash
+source .venv/bin/activate
+python -m pip install Flask
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
 python -m pip install Flask
 ```
 
 ## Veritabanını oluşturma
 
-Proje kök dizininde aşağıdaki komutu çalıştırın:
-
 ```bash
 python seed.py
 ```
 
-Komut, `data/dunya_kesfet.db` veritabanı dosyasını oluşturur, `schema.sql`
-şemasını uygular ve başlangıç destinasyonlarını ekler. `baslik` alanı benzersiz
-olduğu için komutu tekrar çalıştırmak aynı
-kayıtların kopyalarını oluşturmaz.
+Komut `data/dunya_kesfet.db` dosyası yoksa oluşturur, `schema.sql` dosyasını
+uygular ve Kapadokya, İstanbul, Pamukkale, Paris ve Roma kayıtlarını ekler.
+`baslik` sütunu benzersizdir ve seed işlemi `INSERT OR IGNORE` kullandığından
+komut tekrar çalıştırıldığında aynı başlıklar çoğalmaz. Uygulama da başlarken
+veritabanı dosyası yoksa tablo şemasını oluşturur.
 
-Uygulamayı başlatmak için:
+## Çalıştırma
+
+Proje kök dizininde:
 
 ```bash
 python app.py
 ```
 
-Uygulama açılırken veritabanı dosyası yoksa şema oluşturulur. Örnek kayıtları
-yüklemek için `seed.py` komutunu ayrıca çalıştırın.
+Geliştirme sunucusu varsayılan olarak `http://127.0.0.1:5000` adresinde açılır.
+Durdurmak için terminalde `Ctrl+C` kullanın.
 
-## Proje yapısı
+## Sayfalar ve API adresleri
 
-- `app.py`: Flask sayfa rotaları, veritabanı bağlantısı ve REST API.
-- `schema.sql`: SQLite `icerik` tablosunun şeması.
-- `seed.py`: Veritabanı oluşturma ve başlangıç verilerini ekleme betiği.
-- `data/`: SQLite veritabanı dosyasının konumu.
-- `templates/`: Ortak şablon ve dört HTML sayfası.
-- `static/`: Sayfa stilleri ve API ile çalışan arayüz JavaScript'i.
-- `screenshots/`: Proje ekran görüntülerinin konulacağı klasör.
-- `AI_NOTLARI.md`, `TEST_NOTLARI.md`: Yapay zekâ ve test aşamaları için notlar.
+| Adres | Yöntem | Açıklama |
+|---|---|---|
+| `/` | GET | Ana Sayfa; veritabanındaki destinasyon sayısını gösterir. |
+| `/icerikler` | GET | İçerikler sayfası; listeyi tarayıcıda API'den yükler. |
+| `/ekle` | GET | Yeni destinasyon formu. |
+| `/hakkinda` | GET | Proje hakkında bilgiler. |
+| `/api/icerikler` | GET | Bütün destinasyonları JSON olarak döndürür. |
+| `/api/icerikler` | POST | `baslik`, `aciklama`, `bilgi` alanlarıyla kayıt ekler; başarıda HTTP 201 döndürür. |
 
-Ana Sayfa veritabanındaki destinasyon sayısını gösterir. İçerikler sayfası
-destinasyonları `/api/icerikler` üzerinden yükler ve başlığa göre arama sunar.
-Ekle sayfası yeni kayıtları aynı API üzerinden SQLite'a kaydeder.
+Örnek POST isteği:
 
-## Sayfalar ve API
+```bash
+curl -X POST http://127.0.0.1:5000/api/icerikler \
+  -H "Content-Type: application/json" \
+  -d '{"baslik":"Örnek Yer","aciklama":"Kısa tanıtım.","bilgi":"Türkiye"}'
+```
 
-- `/`: Ana Sayfa
-- `/icerikler`: Destinasyon listesi ve başlık araması
-- `/ekle`: Yeni destinasyon ekleme formu
-- `/hakkinda`: Proje bilgileri
-- `GET /api/icerikler`: Destinasyonları JSON olarak listeler.
-- `POST /api/icerikler`: `baslik`, `aciklama` ve `bilgi` alanlarıyla kayıt ekler.
+Boş başlık için API HTTP 400, daha önce kullanılmış başlık için HTTP 409
+döndürür. Ayrıntılı test adımları ve gerçekleşen sonuçlar
+[TEST_NOTLARI.md](./TEST_NOTLARI.md) dosyasındadır. Kullanılan promptlar ve
+kod açıklamaları [AI_NOTLARI.md](./AI_NOTLARI.md) dosyasındadır.
+
+## GitHub repository
+
+[https://github.com/abdestar/D-nyay-_Ke-fet](https://github.com/abdestar/D-nyay-_Ke-fet)
