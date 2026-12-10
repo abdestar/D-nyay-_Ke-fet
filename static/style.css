@@ -686,6 +686,10 @@ form button[type="submit"] {
         flex-direction: column;
     }
 
+    .search-row input {
+        flex: none;
+    }
+
     .search-row button {
         width: 100%;
     }

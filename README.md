@@ -38,7 +38,11 @@ yoktur.
 ├── schema.sql
 ├── seed.py
 ├── screenshots/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   ├── T6-390px-ana-sayfa.png
+│   ├── T6-390px-ekle.png
+│   ├── T6-390px-hakkinda.png
+│   └── T6-390px-icerikler.png
 ├── static/
 │   ├── images/
 │   │   └── travel-illustration.svg

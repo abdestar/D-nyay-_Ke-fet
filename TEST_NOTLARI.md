@@ -1,32 +1,47 @@
 # Test notları
 
-Testler 2026-12-10 tarihinde çalıştırıldı. T1–T4 ve istemci tarafı T9, Node.js
-ile sahte DOM/event nesneleri kullanılarak; T5, T7, T8 ve API tarafı T9 ise
-geçici SQLite veritabanına bağlı gerçek yerel HTTP sunucusunda çalıştırıldı.
-Ekran görüntüsü alınmadı; bu nedenle her testte ekran görüntüsü dosyası
-`Yok (alınmadı)` olarak belirtilmiştir.
+Testler 2026-12-10 tarihinde çalıştırıldı. Arayüz testleri Playwright ile gerçek
+Chromium tarayıcısında; T7 ve T8 yalıtılmış geçici SQLite veritabanlarında
+çalıştırıldı. T1–T4 ve T9 ayrıca Node.js event testleriyle, API ve rota
+kontrolleri yerel HTTP sunucusuyla doğrulandı. T6'nın dört mobil ekran
+görüntüsü `screenshots/` klasörüne kaydedildi; diğer testler için ekran
+görüntüsü alınmadı.
 
 ## Öğretmenin istediği 9 test
 
 | Test | Test girdisi | Beklenen sonuç | Gerçekleşen sonuç | Durum | Ekran görüntüsü |
 |---|---|---|---|---|---|
-| **T1** | Arama alanına `muk` yazıldı. | Başlığında `muk` geçen destinasyon gösterilir; test verisinde Pamukkale eşleşir. | Node.js event testi bir kart gösterdi ve başlığı Pamukkale olarak doğruladı. | **Geçti** | Yok (alınmadı) |
-| **T2** | `  kAPADOKYA  ` yazıldı. | Baştaki/sondaki boşluklar temizlenir; harf büyüklüğü dikkate alınmadan Kapadokya bulunur. | Bir eşleşme bulundu ve kart başlığı Kapadokya olarak doğrulandı. | **Geçti** | Yok (alınmadı) |
-| **T3** | `Atlantis` yazıldı. | Kayıt eşleşmez; boş sonuç mesajı görünür ve sayaç sıfır sonuç gösterir. | Liste boş kaldı ve boş sonuç mesajının görünür olduğu doğrulandı. | **Geçti** | Yok (alınmadı) |
-| **T4** | Önce yalnızca üç boşluk yazıldı, sonra Temizle düğmesine basıldı. | Boşluk sorgusu tüm kartları gösterir; Temizle alanı sıfırlar, tüm kartları geri getirir ve yeni API isteği yapmaz. | Beş kart gösterildi; Temizle alanı boşalttı, arama alanına odağı verdi. API yalnızca ilk yüklemede bir kez çağrıldı. | **Geçti** | Yok (alınmadı) |
-| **T5** | `/`, `/icerikler`, `/ekle`, `/hakkinda` adreslerine GET isteği ve her sayfanın navigasyon bağlantılarının kontrolü. | Dört sayfa HTTP 200 verir ve menü dört doğru rota bağlantısını içerir. | Gerçek yerel HTTP sunucusunda dört sayfa HTTP 200 verdi; her menüde dört rota bağlantısı doğrulandı. | **Geçti** | Yok (alınmadı) |
-| **T6** | 390px genişlikte sayfayı açıp Tab ile bağlantı ve form alanları arasında gezinme. | Yatay taşma olmamalı; klavye odağı görünür ve mantıklı sırada olmalı. | Gerçek tarayıcı bulunmadığından 390px viewport ve Tab testi çalıştırılamadı. CSS'te 560px/760px kırılımları ve `:focus-visible` kuralı statik olarak mevcut; bu, istenen görsel/klavye testinin yerine geçmez. | **Kaldı — test edilemedi** | Yok (alınmadı) |
-| **T7** | `T7 Kalıcılık Kontrolü` başlığıyla POST; ardından `/icerikler` sayfasına yeniden GET ve `/api/icerikler` çağrısı. | POST HTTP 201 verir; sayfa yenilendikten sonraki içerik yüklemesinde yeni kayıt veritabanından bulunur. | POST HTTP 201 verdi, sayfa GET HTTP 200 döndürdü ve sonraki API GET yeni başlığı içerdi. Bu HTTP/API testi tarayıcıda kartın çizilmesini ayrıca doğrulamaz. | **Geçti — HTTP/API düzeyi** | Yok (alınmadı) |
-| **T8** | `T8 Sunucu Yeniden Başlatma` başlıklı kayıt eklendi; yerel HTTP sunucusu kapatılıp aynı SQLite dosyasıyla yeniden başlatıldı. | Yeni kayıt sunucu yeniden başladıktan sonra da listelenir. | Sunucu gerçekten durdurulup yeniden açıldı; GET API kaydı döndürdü ve SQLite sorgusunda tek kayıt bulundu. | **Geçti** | Yok (alınmadı) |
-| **T9** | Form event testinde `baslik` değeri üç boşluk; API testinde `baslik` değeri iki boşluk gönderildi. | İstemci POST isteği göndermemeli; API doğrudan çağrılırsa HTTP 400 ve anlaşılır hata dönmeli. | Node.js testinde POST çağrısı yapılmadı ve uyarı gösterildi. Gerçek HTTP API isteği HTTP 400 ve `hata` alanı döndürdü. | **Geçti** | Yok (alınmadı) |
+| **T1** | İçerikler sayfasında `muk` yazıldı. | Başlığında `muk` geçen destinasyon gösterilir; test verisinde Pamukkale eşleşir. | Chromium ve Node.js testinde yalnız Pamukkale kartı gösterildi. | **Geçti** | Yok (alınmadı) |
+| **T2** | `  kAPADOKYA  ` yazıldı. | Baştaki/sondaki boşluklar temizlenir; harf büyüklüğü dikkate alınmadan Kapadokya bulunur. | Chromium testi bir eşleşme buldu ve kart başlığı Kapadokya oldu. | **Geçti** | Yok (alınmadı) |
+| **T3** | `Atlantis` yazıldı. | Kayıt eşleşmez; boş sonuç mesajı görünür ve sayaç sıfır sonuç gösterir. | Chromium testi kart göstermedi, boş sonuç mesajını gösterdi ve sayaç 0 bildirdi. | **Geçti** | Yok (alınmadı) |
+| **T4** | Önce yalnızca üç boşluk yazıldı, sonra Temizle düğmesine basıldı. | Boşluk sorgusu tüm kartları gösterir; Temizle alanı sıfırlar, tüm kartları geri getirir ve yeni API isteği yapmaz. | Chromium testi beş kart gösterdi; Temizle alanı boşalttı, odağı aramaya verdi. Arama/temizleme sırasında ek GET olmadı. | **Geçti** | Yok (alınmadı) |
+| **T5** | `/`, `/icerikler`, `/ekle`, `/hakkinda` sayfalarını açıp navigasyon bağlantılarını kontrol etme. | Dört sayfa çalışır ve menü dört doğru rota bağlantısını içerir. | Dört rota HTTP 200 verdi; Chromium testi her menüde doğru dört bağlantıyı buldu. | **Geçti** | Yok (alınmadı) |
+| **T6** | Dört sayfayı 390px genişlikte açıp Tab ile gezinme. | Yatay taşma olmamalı; klavye odağı görünür ve mantıklı sırada olmalı. | Chromium'da dört sayfanın `document` ve `body` genişlikleri 390px'i aşmadı. Tab sırası skip link, logo ve dört menü bağlantısından geçti; Ekle sayfasında başlık alanının 3px görünür focus stili doğrulandı. 1440px masaüstünde de dört sayfada taşma görülmedi. | **Geçti** | [T6 Ana Sayfa](./screenshots/T6-390px-ana-sayfa.png), [T6 İçerikler](./screenshots/T6-390px-icerikler.png), [T6 Ekle](./screenshots/T6-390px-ekle.png), [T6 Hakkında](./screenshots/T6-390px-hakkinda.png) |
+| **T7** | Ekle formundan `Tarayıcı T7 Kalıcılık` başlığını gönderme; İçerikler sayfasına geçip yeniden yükleme. | POST HTTP 201 verir; yeni kayıt yenilemeden sonra veritabanından yüklenir ve görünür. | Chromium formu sayfayı yenilemeden HTTP 201 aldı. İçerikler sayfasına geçildi ve tam sayfa yenilemesinden sonra kart tekrar API/SQLite üzerinden göründü; ayrı SQLite sorgusu da kaydı doğruladı. | **Geçti** | Yok (alınmadı) |
+| **T8** | `T8 Sunucu Yeniden Başlatma` başlıklı kayıt ekleme; HTTP sunucusunu durdurup aynı SQLite dosyasıyla yeniden başlatma. | Yeni kayıt sunucu yeniden başladıktan sonra da listelenir. | Yerel sunucu durdurulup aynı test veritabanıyla yeniden başlatıldı; GET API kaydı döndürdü ve SQLite sorgusunda tek kayıt bulundu. | **Geçti** | Yok (alınmadı) |
+| **T9** | Ekle formunda başlığa üç boşluk yazıp Kaydet'e basma; API'ye de iki boşlukla POST gönderme. | İstemci POST isteği göndermemeli; API doğrudan çağrılırsa HTTP 400 ve anlaşılır hata dönmeli. | Chromium'da form hata mesajını gösterdi ve POST oluşmadı. API doğrudan çağrıldığında HTTP 400 ve `hata` alanı döndü. | **Geçti** | Yok (alınmadı) |
 
-### T6 için tamamlanmamış doğrulama
+### T6 doğrulama ayrıntısı
 
-Bu çalışma ortamında Chromium, Chrome veya Firefox bulunmadı. 390px genişlikte
-gerçek render ve klavyeyle Tab sırası doğrulanmadı. T6'nın geçebilmesi için
-tarayıcıda dört sayfanın her birini 390px viewport'ta açıp yatay kaydırma
-olmadığını ve odak görünümünü manuel kontrol etmek gerekir. Bu kontrol
-yapılmadan test geçti olarak işaretlenmemelidir.
+Test Playwright 1.65.2 ve Chromium headless ile çalıştırıldı. Her sayfada
+`document.documentElement.scrollWidth` ve `document.body.scrollWidth` 390px
+veya daha az çıktı. Tab sırası dört sayfada da skip link ve tüm navigasyon
+bağlantılarını dolaştı; form başlığında odak stili kontrol edildi. Görseller
+test ekranında saklanmak üzere `screenshots/` altına kaydedildi.
+
+## Diğer şartname kontrolleri
+
+- **Destinasyon verileri:** `data/dunya_kesfet.db` içinde beş kayıt bulundu:
+  Kapadokya, İstanbul, Pamukkale, Paris ve Roma. İçerikler sayfası GET API'den
+  beş kart yükledi.
+- **GET API:** `GET /api/icerikler` JSON listesi döndürdü; tarayıcıda
+  destinasyon kartları bu yanıttan oluşturuldu.
+- **POST API ve boş başlık:** Yeni kayıt HTTP 201 ile eklendi; whitespace
+  başlık istemcide durduruldu ve API doğrudan çağrıldığında HTTP 400 döndürdü.
+- **Kalıcılık:** T7'de form kaydı tam sayfa yenilemesinden sonra göründü; T8'de
+  sunucu yeniden başlatıldıktan sonra da kayıtta kaldı.
+- **Ortak şablon ve dokümantasyon:** Dört sayfanın her birinde `base.html`
+  navigasyonu doğrulandı. README, AI notları ve bu test notları kontrol edildi.
 
 ## API istek örnekleri
 

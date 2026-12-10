@@ -323,7 +323,9 @@ EKLE FORMU:
 - **Karar:** Uygulandı; gerçek tarayıcı görsel kontrolü tamamlanmadı.
 - **Gerekçe:** CSS ve SVG sözdizimi ile şablonlar doğrulandı; ortamda
   Chromium/Chrome/Firefox bulunmadığından gerçek 390px/Tab kontrolü
-  yapılamadı. Bu eksik durum TEST_NOTLARI.md içinde T6 olarak kaydedildi.
+  ilk aşamada yapılamadı. Sonraki kapsamlı kontrolde geçici Chromium
+  kurulumu yapıldı; 390px/Tab testi tamamlandı, mobil arama yüksekliği sorunu
+  düzeltildi ve ekran görüntüleri TEST_NOTLARI.md içinde listelendi.
 
 <details>
 <summary>Promptun tam metni</summary>
