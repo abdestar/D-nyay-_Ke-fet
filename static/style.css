@@ -19,6 +19,10 @@ header {
     padding: 1rem 5%;
 }
 
+.site-header {
+    position: relative;
+}
+
 a {
     color: #176b69;
 }
@@ -35,6 +39,10 @@ nav {
     gap: 1rem;
 }
 
+nav a[aria-current="page"] {
+    font-weight: 700;
+}
+
 main {
     margin: 3rem auto;
     max-width: 900px;
@@ -45,4 +53,94 @@ section {
     background: #ffffff;
     border-radius: 0.75rem;
     padding: 2rem;
+}
+
+.site-footer {
+    color: #536174;
+    padding: 1rem 5%;
+    text-align: center;
+}
+
+.destination-total {
+    margin: 1.5rem 0;
+}
+
+.button-link,
+button {
+    background: #176b69;
+    border: 0;
+    border-radius: 0.35rem;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-block;
+    font: inherit;
+    padding: 0.65rem 1rem;
+    text-decoration: none;
+}
+
+.search-controls,
+.form-field {
+    margin: 1.25rem 0;
+}
+
+.search-controls label,
+.form-field label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+input,
+textarea {
+    border: 1px solid #aeb8c5;
+    border-radius: 0.35rem;
+    box-sizing: border-box;
+    font: inherit;
+    padding: 0.65rem;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 12rem;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+}
+
+.destination-list {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+.destination-card {
+    border: 1px solid #dce2e9;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.destination-card h2 {
+    margin-top: 0;
+}
+
+.destination-info {
+    color: #536174;
+    font-weight: 700;
+}
+
+#form-mesaji[data-durum="hata"] {
+    color: #a32121;
+}
+
+#form-mesaji[data-durum="basarili"] {
+    color: #176b69;
 }

@@ -3,8 +3,25 @@
 {% block title %}Ekle | Dünya'yı Keşfet{% endblock %}
 
 {% block content %}
-<section>
+<section class="content-section">
     <h1>Destinasyon Ekle</h1>
-    <p>Yeni destinasyon ekleme formu sonraki aşamada hazırlanacaktır.</p>
+    <p>Keşfettiğin bir turistik yeri bilgileriyle birlikte paylaş.</p>
+
+    <form id="destinasyon-formu">
+        <div class="form-field">
+            <label for="baslik">Başlık</label>
+            <input id="baslik" name="baslik" type="text" required maxlength="200">
+        </div>
+        <div class="form-field">
+            <label for="aciklama">Açıklama</label>
+            <textarea id="aciklama" name="aciklama" rows="4" required></textarea>
+        </div>
+        <div class="form-field">
+            <label for="bilgi">Ülke veya kategori bilgisi</label>
+            <input id="bilgi" name="bilgi" type="text" required>
+        </div>
+        <button type="submit">Kaydet</button>
+    </form>
+    <p id="form-mesaji" role="status" aria-live="polite" hidden></p>
 </section>
 {% endblock %}

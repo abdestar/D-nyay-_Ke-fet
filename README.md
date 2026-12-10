@@ -1,7 +1,7 @@
 # Dünya'yı Keşfet
 
-BPR201 – İnternet Tabanlı Programlama dersi için hazırlanan Flask ve SQLite
-tabanlı turistik destinasyon projesinin temel iskeleti.
+BPR201 – İnternet Tabanlı Programlama dersi için hazırlanan, turistik
+destinasyonları Flask ve SQLite ile sunan web projesi.
 
 ## Gereksinimler
 
@@ -38,13 +38,24 @@ yüklemek için `seed.py` komutunu ayrıca çalıştırın.
 
 ## Proje yapısı
 
-- `app.py`: Flask uygulaması ve temel sayfa rotaları.
+- `app.py`: Flask sayfa rotaları, veritabanı bağlantısı ve REST API.
 - `schema.sql`: SQLite `icerik` tablosunun şeması.
 - `seed.py`: Veritabanı oluşturma ve başlangıç verilerini ekleme betiği.
 - `data/`: SQLite veritabanı dosyasının konumu.
-- `templates/`: Ortak şablon ve dört sayfanın başlangıç HTML dosyaları.
-- `static/`: Temel CSS ve JavaScript dosyaları.
+- `templates/`: Ortak şablon ve dört HTML sayfası.
+- `static/`: Sayfa stilleri ve API ile çalışan arayüz JavaScript'i.
 - `screenshots/`: Proje ekran görüntülerinin konulacağı klasör.
 - `AI_NOTLARI.md`, `TEST_NOTLARI.md`: Yapay zekâ ve test aşamaları için notlar.
 
-Sayfa ve API işlevleri sonraki geliştirme aşamalarında eklenecektir.
+Ana Sayfa veritabanındaki destinasyon sayısını gösterir. İçerikler sayfası
+destinasyonları `/api/icerikler` üzerinden yükler ve başlığa göre arama sunar.
+Ekle sayfası yeni kayıtları aynı API üzerinden SQLite'a kaydeder.
+
+## Sayfalar ve API
+
+- `/`: Ana Sayfa
+- `/icerikler`: Destinasyon listesi ve başlık araması
+- `/ekle`: Yeni destinasyon ekleme formu
+- `/hakkinda`: Proje bilgileri
+- `GET /api/icerikler`: Destinasyonları JSON olarak listeler.
+- `POST /api/icerikler`: `baslik`, `aciklama` ve `bilgi` alanlarıyla kayıt ekler.

@@ -32,7 +32,13 @@ def ensure_database():
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    with get_db_connection() as connection:
+        destinasyon_sayisi = connection.execute(
+            "SELECT COUNT(*) FROM icerik"
+        ).fetchone()[0]
+    return render_template(
+        "index.html", destinasyon_sayisi=destinasyon_sayisi
+    )
 
 
 @app.route("/icerikler")

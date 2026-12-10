@@ -14,6 +14,18 @@
 `python app.py` komutunu çalıştırıp Ana Sayfa, İçerikler, Ekle ve Hakkında
 adreslerinin (`/`, `/icerikler`, `/ekle`, `/hakkinda`) açıldığını kontrol edin.
 
+## Sayfa etkileşimleri
+
+1. Ana Sayfa'daki toplam sayının veritabanı kayıt sayısıyla eşleştiğini kontrol
+   edin.
+2. İçerikler sayfasındaki kartların API'den yüklendiğini, başlık aramasının
+   sonuçları filtrelediğini ve Temizle düğmesinin aramayı sıfırladığını kontrol
+   edin.
+3. Ekle sayfasından yeni bir destinasyon kaydedin; başarı mesajını ve yeni
+   kaydın İçerikler sayfasında görünmesini doğrulayın.
+4. Boş başlık veya tekrar eden başlık göndererek formun API hata mesajını
+   gösterdiğini kontrol edin.
+
 ## REST API istek örnekleri
 
 Sunucu çalışırken tüm içerikleri JSON olarak listeleyin:

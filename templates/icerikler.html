@@ -3,8 +3,22 @@
 {% block title %}İçerikler | Dünya'yı Keşfet{% endblock %}
 
 {% block content %}
-<section>
+<section class="content-section" data-icerikler>
     <h1>İçerikler</h1>
-    <p>Destinasyon listesi ve başlığa göre arama sonraki aşamada eklenecektir.</p>
+    <p>Türkiye'den ve dünyadan destinasyonları incele, başlığa göre ara.</p>
+
+    <div class="search-controls">
+        <label for="icerik-arama">Başlığa göre ara</label>
+        <div class="search-row">
+            <input id="icerik-arama" name="arama" type="search"
+                   placeholder="Örneğin: Kapadokya" autocomplete="off">
+            <button id="arama-temizle" type="button">Temizle</button>
+        </div>
+    </div>
+
+    <p id="sonuc-sayaci" aria-live="polite">Destinasyonlar yükleniyor...</p>
+    <p id="bos-sonuc" role="status" hidden>Aramanızla eşleşen destinasyon bulunamadı.</p>
+    <p id="icerik-hatasi" role="alert" hidden></p>
+    <ul id="destinasyon-listesi" class="destination-list" aria-label="Destinasyonlar"></ul>
 </section>
 {% endblock %}

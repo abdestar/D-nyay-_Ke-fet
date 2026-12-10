@@ -3,9 +3,16 @@
 {% block title %}Ana Sayfa | Dünya'yı Keşfet{% endblock %}
 
 {% block content %}
-<section>
+<section class="intro">
     <h1>Dünya'yı Keşfet</h1>
-    <p>Türkiye'den ve dünyadan turistik destinasyonları keşfet.</p>
-    <p>Destinasyon içerikleri veritabanından sağlanacaktır.</p>
+    <p>Türkiye'den ve dünyanın farklı köşelerinden turistik destinasyonları tanı.</p>
+    <p>
+        Bu site; seyahat etmeyi seven, yeni şehirler, kültürler ve gezi rotaları
+        keşfetmek isteyen herkes için hazırlandı.
+    </p>
+    <p class="destination-total">
+        Veritabanında <strong>{{ destinasyon_sayisi }}</strong> destinasyon bulunuyor.
+    </p>
+    <a class="button-link" href="{{ url_for('icerikler') }}">Destinasyonları keşfet</a>
 </section>
 {% endblock %}
