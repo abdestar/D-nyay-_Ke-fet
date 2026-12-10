@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Dünya'yı Keşfet{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <a class="brand" href="{{ url_for('index') }}">Dünya'yı Keşfet</a>
+        <nav aria-label="Ana menü">
+            <a href="{{ url_for('index') }}">Ana Sayfa</a>
+            <a href="{{ url_for('icerikler') }}">İçerikler</a>
+            <a href="{{ url_for('ekle') }}">Ekle</a>
+            <a href="{{ url_for('hakkinda') }}">Hakkında</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

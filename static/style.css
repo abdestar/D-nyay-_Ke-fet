@@ -1,0 +1,48 @@
+:root {
+    color: #233044;
+    background: #f5f7fa;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #dce2e9;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 1rem 5%;
+}
+
+a {
+    color: #176b69;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+main {
+    margin: 3rem auto;
+    max-width: 900px;
+    padding: 0 1.25rem;
+}
+
+section {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    padding: 2rem;
+}
