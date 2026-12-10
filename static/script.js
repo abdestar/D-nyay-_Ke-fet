@@ -11,6 +11,7 @@ if (icerikBolumu) {
 
     function listeyiGoster() {
         const sorgu = aramaAlani.value.trim().toLocaleLowerCase("tr");
+        // Arama yalnızca başlıklara uygulanır; açıklama ve bilgi alanları eşleşmeye katılmaz.
         const filtrelenmis = destinasyonlar.filter((destinasyon) =>
             destinasyon.baslik.toLocaleLowerCase("tr").includes(sorgu)
         );
@@ -38,6 +39,7 @@ if (icerikBolumu) {
         });
     }
 
+    // addEventListener, arama yazıldıkça filtrelemeyi ve Temizle tıklanınca listeyi sıfırlamayı sağlar.
     aramaAlani.addEventListener("input", listeyiGoster);
     temizleButonu.addEventListener("click", () => {
         aramaAlani.value = "";
@@ -71,13 +73,22 @@ const destinasyonFormu = document.querySelector("#destinasyon-formu");
 if (destinasyonFormu) {
     const formMesaji = document.querySelector("#form-mesaji");
 
+    // addEventListener, form gönderimini yakalayıp sayfa yenilemeden API isteği yapmamızı sağlar.
     destinasyonFormu.addEventListener("submit", async (event) => {
         event.preventDefault();
         formMesaji.hidden = true;
 
         const formVerisi = new FormData(destinasyonFormu);
+        const baslik = formVerisi.get("baslik").trim();
+        if (!baslik) {
+            formMesaji.textContent = "Başlık boş olamaz.";
+            formMesaji.dataset.durum = "hata";
+            formMesaji.hidden = false;
+            return;
+        }
+
         const yeniDestinasyon = {
-            baslik: formVerisi.get("baslik"),
+            baslik,
             aciklama: formVerisi.get("aciklama"),
             bilgi: formVerisi.get("bilgi"),
         };
