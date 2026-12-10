@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <a class="skip-link" href="#ana-icerik">İçeriğe geç</a>
     <header class="site-header">
         <a class="brand" href="{{ url_for('index') }}">Dünya'yı Keşfet</a>
         <nav aria-label="Ana menü">
@@ -20,7 +21,7 @@
                {% if request.endpoint == 'hakkinda' %}aria-current="page"{% endif %}>Hakkında</a>
         </nav>
     </header>
-    <main>
+    <main id="ana-icerik">
         {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">

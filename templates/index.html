@@ -3,16 +3,29 @@
 {% block title %}Ana Sayfa | Dünya'yı Keşfet{% endblock %}
 
 {% block content %}
-<section class="intro">
-    <h1>Dünya'yı Keşfet</h1>
-    <p>Türkiye'den ve dünyanın farklı köşelerinden turistik destinasyonları tanı.</p>
-    <p>
-        Bu site; seyahat etmeyi seven, yeni şehirler, kültürler ve gezi rotaları
-        keşfetmek isteyen herkes için hazırlandı.
-    </p>
-    <p class="destination-total">
-        Veritabanında <strong>{{ destinasyon_sayisi }}</strong> destinasyon bulunuyor.
-    </p>
-    <a class="button-link" href="{{ url_for('icerikler') }}">Destinasyonları keşfet</a>
+<section class="intro" aria-labelledby="hero-title">
+    <div class="hero-copy">
+        <p class="eyebrow">Yeni rotalar, yeni hikayeler</p>
+        <h1 id="hero-title">Dünya'yı Keşfet</h1>
+        <p class="hero-description">
+            Türkiye'den ve dünyanın farklı köşelerinden ilham veren turistik
+            destinasyonları keşfet.
+        </p>
+        <p class="hero-audience">
+            Seyahat etmeyi seven, yeni şehirler, kültürler ve gezi rotaları
+            arayan herkes için.
+        </p>
+        <div class="hero-actions">
+            <a class="button-link" href="{{ url_for('icerikler') }}">
+                Destinasyonları keşfet <span aria-hidden="true">&rarr;</span>
+            </a>
+            <p class="destination-total">
+                Veritabanında <strong>{{ destinasyon_sayisi }}</strong> destinasyon
+            </p>
+        </div>
+    </div>
+    <img class="hero-visual"
+         src="{{ url_for('static', filename='images/travel-illustration.svg') }}"
+         alt="Turkuaz dağların önünde uzanan bir yol ve konum işareti">
 </section>
 {% endblock %}

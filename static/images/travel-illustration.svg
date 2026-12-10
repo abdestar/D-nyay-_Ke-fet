@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8ffff"/>
+      <stop offset="1" stop-color="#bce9e7"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#38b8b2"/>
+      <stop offset="1" stop-color="#087e83"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="560" rx="38" fill="url(#sky)"/>
+  <circle cx="550" cy="126" r="58" fill="#ffd47a"/>
+  <path d="M0 330 178 148l133 146 117-111 292 211v166H0Z" fill="#8ecac8"/>
+  <path d="m0 391 163-158 121 131 149-151 287 203v144H0Z" fill="#438e94"/>
+  <path d="m129 268 34-35 33 36-32-12Z" fill="#fff" opacity=".85"/>
+  <path d="m405 248 28-35 32 37-30-13Z" fill="#fff" opacity=".8"/>
+  <path d="M0 404c118-48 233-37 329 13 121 63 254 62 391 3v140H0Z" fill="url(#water)"/>
+  <path d="M347 560c-42-67-36-117 18-151 51-32 99-69 99-137" fill="none" stroke="#f8e6bc" stroke-linecap="round" stroke-width="33"/>
+  <path d="M347 560c-42-67-36-117 18-151 51-32 99-69 99-137" fill="none" stroke="#fff9ec" stroke-dasharray="3 24" stroke-linecap="round" stroke-width="4"/>
+  <path d="M465 105c-42 0-76 34-76 76 0 56 76 127 76 127s76-71 76-127c0-42-34-76-76-76Z" fill="#087e83"/>
+  <circle cx="465" cy="181" r="27" fill="#f8ffff"/>
+  <circle cx="465" cy="181" r="12" fill="#0c9896"/>
+  <path d="M70 460c37-21 73-25 110-12M588 468c28-16 57-18 83-8" fill="none" stroke="#bce9e7" stroke-linecap="round" stroke-width="8" opacity=".75"/>
+</svg>
